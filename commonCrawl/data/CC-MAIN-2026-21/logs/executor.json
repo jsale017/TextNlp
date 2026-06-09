@@ -1,0 +1,98 @@
+{
+    "pipeline": [
+        {
+            "compression": "infer",
+            "limit": -1,
+            "skip": 0,
+            "text_key": "text",
+            "id_key": "id",
+            "adapter": "<bound method BaseReader._default_adapter of \ud83d\udcd6 - READER: \ud83d\udd77 Warc>",
+            "_empty_warning": false,
+            "default_metadata": {
+                "crawl": "CC-MAIN-2026-21"
+            },
+            "data_folder": "DataFolder(path='commoncrawl/crawl-data/CC-MAIN-2026-21', fs=<s3fs.core.S3FileSystem object at 0x103472fc0>)",
+            "paths_file": null,
+            "recursive": true,
+            "glob_pattern": "segments/*/warc/*.warc.gz",
+            "shuffle_files": false,
+            "file_progress": false,
+            "doc_progress": false,
+            "add_file_path": true
+        },
+        {
+            "exclusion_writer": {
+                "compression": "gzip",
+                "output_folder": "DataFolder(path='/Users/josesalerno/Desktop/Transformer/transformer/commonCrawl/data/CC-MAIN-2026-21/removed/1_url', fs=<fsspec.implementations.local.LocalFileSystem object at 0x1045d5f10>)",
+                "max_file_size": -1,
+                "file_id_counter": {},
+                "output_filename": "<string.Template object at 0x102ddc140>",
+                "output_mg": "<datatrove.io.OutputFileManager object at 0x103335d60>",
+                "adapter": "<bound method DiskWriter._default_adapter of \ud83d\udcbd - WRITER: \ud83d\udc3f Jsonl>",
+                "expand_metadata": false,
+                "save_media_bytes": false
+            },
+            "batch_size": 1,
+            "soft_word_threshold": 2,
+            "block_listed_domains": "set()",
+            "block_listed_url": "set()",
+            "banned_words": "set()",
+            "banned_subwords": "set()",
+            "soft_banned_words": "set()",
+            "use_integrated_lists": true,
+            "_downloaded": false,
+            "tldextractor": "<tldextract.tldextract.TLDExtract object at 0x1041c32c0>",
+            "banned_subwords_automaton": "<ahocorasick.Automaton object at 0x1046a1140>"
+        },
+        {
+            "timeout": 1,
+            "_warned_error": false,
+            "favour_precision": true,
+            "include_images": false,
+            "deduplicate": true,
+            "kwargs": {}
+        },
+        {
+            "exclusion_writer": {
+                "compression": "gzip",
+                "output_folder": "DataFolder(path='/Users/josesalerno/Desktop/Transformer/transformer/commonCrawl/data/CC-MAIN-2026-21/2_non_english', fs=<fsspec.implementations.local.LocalFileSystem object at 0x1045d5f10>)",
+                "max_file_size": -1,
+                "file_id_counter": {},
+                "output_filename": "<string.Template object at 0x1046e8380>",
+                "output_mg": "<datatrove.io.OutputFileManager object at 0x1046e84a0>",
+                "adapter": "<bound method DiskWriter._default_adapter of \ud83d\udcbd - WRITER: \ud83d\udc3f Jsonl>",
+                "expand_metadata": false,
+                "save_media_bytes": false
+            },
+            "batch_size": 1,
+            "language_threshold": 0.65,
+            "languages": null,
+            "backend": "ft176",
+            "model": "<datatrove.utils.lid.FT176LID object at 0x1046e84d0>",
+            "label_only": false,
+            "keep_top_pairs_threshold": -1
+        },
+        {
+            "compression": "gzip",
+            "output_folder": "DataFolder(path='/Users/josesalerno/Desktop/Transformer/transformer/commonCrawl/data/CC-MAIN-2026-21/output', fs=<fsspec.implementations.local.LocalFileSystem object at 0x1045d5f10>)",
+            "max_file_size": -1,
+            "file_id_counter": {},
+            "output_filename": "<string.Template object at 0x1046e8740>",
+            "output_mg": "<datatrove.io.OutputFileManager object at 0x1046e9040>",
+            "adapter": "<bound method DiskWriter._default_adapter of \ud83d\udcbd - WRITER: \ud83d\udc3f Jsonl>",
+            "expand_metadata": false,
+            "save_media_bytes": false
+        }
+    ],
+    "logging_dir": "DataFolder(path='/Users/josesalerno/Desktop/Transformer/transformer/commonCrawl/data/CC-MAIN-2026-21/logs', fs=<fsspec.implementations.local.LocalFileSystem object at 0x1045d5f10>)",
+    "skip_completed": true,
+    "randomize_start_duration": 0,
+    "tasks": 1,
+    "workers": 1,
+    "start_method": "forkserver",
+    "local_tasks": 1,
+    "local_rank_offset": 0,
+    "depends": null,
+    "_launched": true,
+    "world_size": 1
+}

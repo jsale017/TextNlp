@@ -1,0 +1,181 @@
+2026-06-06 21:41:14.948 | INFO     | datatrove.utils.logging:add_task_logger:76 - Launching pipeline for rank=0
+2026-06-06 21:41:14.948 | INFO     | datatrove.utils.logging:log_pipeline:108 - 
+--- 🛠️ PIPELINE 🛠
+📖 - READER: 🕷 Warc
+🔻 - FILTER: 😈 Url-filter
+🛢 - EXTRAC: ⛏ Trafilatura
+🔻 - FILTER: 🌍 Language ID
+💽 - WRITER: 🐿 Jsonl
+2026-06-06 21:41:15.288 | INFO     | datatrove.pipeline.extractors.base:__exit__:186 - Found 0 alive processes to terminate
+2026-06-06 21:41:15.288 | ERROR    | datatrove.executor.base:_run_for_rank:150 - Access Denied
+Traceback (most recent call last):
+
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/s3fs/core.py", line 851, in _lsdir
+    async for c in self._iterdir(
+                   │    └ <function S3FileSystem._iterdir at 0x118e0fb00>
+                   └ <s3fs.core.S3FileSystem object at 0x11a88ac30>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/s3fs/core.py", line 902, in _iterdir
+    async for i in it:
+                   └ <aiobotocore.paginate.AioPageIterator object at 0x11b838320>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/aiobotocore/paginate.py", line 39, in __anext__
+    response = await self._make_request(current_kwargs)
+                     │    │             └ {'Bucket': 'commoncrawl', 'Prefix': 'crawl-data/CC-MAIN-2026-17/segments/', 'Delimiter': '/'}
+                     │    └ <function AioPageIterator._make_request at 0x118df9080>
+                     └ <aiobotocore.paginate.AioPageIterator object at 0x11b838320>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/aiobotocore/context.py", line 36, in wrapper
+    return await func(*args, **kwargs)
+                 │     │       └ {}
+                 │     └ (<aiobotocore.paginate.AioPageIterator object at 0x11b838320>, {'Bucket': 'commoncrawl', 'Prefix': 'crawl-data/CC-MAIN-2026-1...
+                 └ <function AioPageIterator._make_request at 0x118de3600>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/aiobotocore/paginate.py", line 19, in _make_request
+    return await self._method(**current_kwargs)
+                 │    │         └ {'Bucket': 'commoncrawl', 'Prefix': 'crawl-data/CC-MAIN-2026-17/segments/', 'Delimiter': '/'}
+                 │    └ <bound method ClientCreator._create_api_method.<locals>._api_call of <aiobotocore.client.S3 object at 0x11a1b33b0>>
+                 └ <aiobotocore.paginate.AioPageIterator object at 0x11b838320>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/aiobotocore/context.py", line 36, in wrapper
+    return await func(*args, **kwargs)
+                 │     │       └ {}
+                 │     └ (<aiobotocore.client.S3 object at 0x11a1b33b0>, 'ListObjectsV2', {'Bucket': 'commoncrawl', 'Prefix': 'crawl-data/CC-MAIN-2026...
+                 └ <function AioBaseClient._make_api_call at 0x118e0c360>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/aiobotocore/client.py", line 436, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+          │           │                └ 'ListObjectsV2'
+          │           └ {'Error': {'Code': 'AccessDenied', 'Message': 'Access Denied'}, 'ResponseMetadata': {'RequestId': 'PB6D7KH49DMENCC4', 'HostId...
+          └ <class 'botocore.errorfactory.AccessDenied'>
+
+botocore.errorfactory.AccessDenied: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: Access Denied
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "/Users/josesalerno/Desktop/Transformer/transformer/decompress.py", line 47, in <module>
+    processing()
+    └ <function processing at 0x104880c20>
+
+  File "/Users/josesalerno/Desktop/Transformer/transformer/decompress.py", line 44, in processing
+    executor.run()
+    │        └ <function LocalPipelineExecutor.run at 0x119daafc0>
+    └ <datatrove.executor.local.LocalPipelineExecutor object at 0x11a8f4890>
+
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/executor/local.py", line 130, in run
+    stats.append(self._launch_run_for_rank(rank, ranks_q))
+    │     │      │    │                    │     └ <AutoProxy[Queue] object, typeid 'Queue' at 0x119e46930>
+    │     │      │    │                    └ 0
+    │     │      │    └ <function LocalPipelineExecutor._launch_run_for_rank at 0x11920bb00>
+    │     │      └ <datatrove.executor.local.LocalPipelineExecutor object at 0x11a8f4890>
+    │     └ <method 'append' of 'list' objects>
+    └ []
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/executor/local.py", line 76, in _launch_run_for_rank
+    return self._run_for_rank(rank, local_rank)
+           │    │             │     └ 0
+           │    │             └ 0
+           │    └ <function PipelineExecutor._run_for_rank at 0x119daaac0>
+           └ <datatrove.executor.local.LocalPipelineExecutor object at 0x11a8f4890>
+> File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/executor/base.py", line 138, in _run_for_rank
+    deque(pipelined_data, maxlen=0)
+    │     └ <generator object DiskWriter.run at 0x11a8e7890>
+    └ <class 'collections.deque'>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/pipeline/writers/disk_base.py", line 308, in run
+    for document in data:
+                    └ <generator object BaseFilter.run at 0x11a216480>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/pipeline/filters/base_filter.py", line 64, in run
+    for batch in batched(data, self.batch_size):
+                 │       │     │    └ 1
+                 │       │     └ 🔻 - FILTER: 🌍 Language ID
+                 │       └ <generator object BaseExtractor.run at 0x11a237520>
+                 └ <function batched at 0x11a1d8220>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/utils/batching.py", line 20, in batched
+    while batch := list(itertools.islice(it, n)):
+                        │         │      │   └ 1
+                        │         │      └ <generator object BaseExtractor.run at 0x11a237520>
+                        │         └ <class 'itertools.islice'>
+                        └ <module 'itertools' (built-in)>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/pipeline/extractors/base.py", line 52, in run
+    for doc in data:
+               └ <generator object BaseFilter.run at 0x1198e1a80>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/pipeline/filters/base_filter.py", line 64, in run
+    for batch in batched(data, self.batch_size):
+                 │       │     │    └ 1
+                 │       │     └ 🔻 - FILTER: 😈 Url-filter
+                 │       └ <generator object BaseDiskReader.run at 0x11a8e7780>
+                 └ <function batched at 0x11a1d8220>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/utils/batching.py", line 20, in batched
+    while batch := list(itertools.islice(it, n)):
+                        │         │      │   └ 1
+                        │         │      └ <generator object BaseDiskReader.run at 0x11a8e7780>
+                        │         └ <class 'itertools.islice'>
+                        └ <module 'itertools' (built-in)>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/pipeline/readers/base.py", line 238, in run
+    self.data_folder.get_shard(rank, world_size, recursive=self.recursive, glob_pattern=self.glob_pattern)
+    │    │           │         │     │                     │    │                       │    └ 'segments/*/warc/*.warc.gz'
+    │    │           │         │     │                     │    │                       └ 📖 - READER: 🕷 Warc
+    │    │           │         │     │                     │    └ True
+    │    │           │         │     │                     └ 📖 - READER: 🕷 Warc
+    │    │           │         │     └ 1
+    │    │           │         └ 0
+    │    │           └ <function DataFolder.get_shard at 0x119d70860>
+    │    └ DataFolder(path='commoncrawl/crawl-data/CC-MAIN-2026-17', fs=<s3fs.core.S3FileSystem object at 0x11a88ac30>)
+    └ 📖 - READER: 🕷 Warc
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/io.py", line 177, in get_shard
+    all_files = self.list_files(**kwargs)
+                │    │            └ {'recursive': True, 'glob_pattern': 'segments/*/warc/*.warc.gz'}
+                │    └ <function DataFolder.list_files at 0x119d707c0>
+                └ DataFolder(path='commoncrawl/crawl-data/CC-MAIN-2026-17', fs=<s3fs.core.S3FileSystem object at 0x11a88ac30>)
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/datatrove/io.py", line 153, in list_files
+    else self.glob(
+         │    └ <function DirFileSystem.glob at 0x119239760>
+         └ DataFolder(path='commoncrawl/crawl-data/CC-MAIN-2026-17', fs=<s3fs.core.S3FileSystem object at 0x11a88ac30>)
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/fsspec/implementations/dirfs.py", line 302, in glob
+    ret = self.fs.glob(self._join(path), **kwargs)
+          │    │  │    │    │     │        └ {'maxdepth': None, 'detail': True}
+          │    │  │    │    │     └ 'segments/*/warc/*.warc.gz'
+          │    │  │    │    └ <function DirFileSystem._join at 0x11921b7e0>
+          │    │  │    └ DataFolder(path='commoncrawl/crawl-data/CC-MAIN-2026-17', fs=<s3fs.core.S3FileSystem object at 0x11a88ac30>)
+          │    │  └ <function S3FileSystem._glob at 0x11a8d4720>
+          │    └ <s3fs.core.S3FileSystem object at 0x11a88ac30>
+          └ DataFolder(path='commoncrawl/crawl-data/CC-MAIN-2026-17', fs=<s3fs.core.S3FileSystem object at 0x11a88ac30>)
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/fsspec/asyn.py", line 118, in wrapper
+    return sync(self.loop, func, *args, **kwargs)
+           │    │    │     │      │       └ {'maxdepth': None, 'detail': True}
+           │    │    │     │      └ ('commoncrawl/crawl-data/CC-MAIN-2026-17/segments/*/warc/*.warc.gz',)
+           │    │    │     └ <bound method S3FileSystem._glob of <s3fs.core.S3FileSystem object at 0x11a88ac30>>
+           │    │    └ <property object at 0x105cf9f80>
+           │    └ <s3fs.core.S3FileSystem object at 0x11a88ac30>
+           └ <function sync at 0x105e21080>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/fsspec/asyn.py", line 103, in sync
+    raise return_result
+          └ PermissionError('Access Denied')
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/fsspec/asyn.py", line 56, in _runner
+    result[0] = await coro
+    │                 └ <coroutine object S3FileSystem._glob at 0x11ab0ed40>
+    └ [PermissionError('Access Denied')]
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/s3fs/core.py", line 931, in _glob
+    return await super()._glob(path, **kwargs)
+                               │       └ {'maxdepth': None, 'detail': True}
+                               └ 'commoncrawl/crawl-data/CC-MAIN-2026-17/segments/*/warc/*.warc.gz'
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/fsspec/asyn.py", line 837, in _glob
+    allpaths = await self._find(
+                     │    └ <function S3FileSystem._find at 0x118e0fce0>
+                     └ <s3fs.core.S3FileSystem object at 0x11a88ac30>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/s3fs/core.py", line 958, in _find
+    return await super()._find(
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/fsspec/asyn.py", line 877, in _find
+    if withdirs and path != "" and await self._isdir(path):
+       │            │                    │    │      └ 'commoncrawl/crawl-data/CC-MAIN-2026-17/segments'
+       │            │                    │    └ <function S3FileSystem._isdir at 0x118e20cc0>
+       │            │                    └ <s3fs.core.S3FileSystem object at 0x11a88ac30>
+       │            └ 'commoncrawl/crawl-data/CC-MAIN-2026-17/segments'
+       └ True
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/s3fs/core.py", line 1853, in _isdir
+    return bool(await self._lsdir(path))
+                      │    │      └ 'commoncrawl/crawl-data/CC-MAIN-2026-17/segments'
+                      │    └ <function S3FileSystem._lsdir at 0x118e0fa60>
+                      └ <s3fs.core.S3FileSystem object at 0x11a88ac30>
+  File "/Users/josesalerno/Desktop/Transformer/transformer/.myVnv/lib/python3.12/site-packages/s3fs/core.py", line 865, in _lsdir
+    raise translate_boto_error(e)
+          └ <function translate_boto_error at 0x118e0df80>
+
+PermissionError: Access Denied

@@ -1,0 +1,15 @@
+requests
+datatrove
+regex
+tokenizers
+warcio
+faust-cchardet 
+python-magic
+aiohttp
+orjson
+pyahocorasick 
+fasteners 
+tldextract
+trafilatura
+fasttext-numpy2-wheel
+s3fs
