@@ -13,3 +13,4 @@ tldextract
 trafilatura
 fasttext-numpy2-wheel
 s3fs
+datasets
